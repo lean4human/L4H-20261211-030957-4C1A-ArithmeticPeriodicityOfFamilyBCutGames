@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-030957-4C1A-ArithmeticPeriodicityOfFamilyBCutGames",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X$ be any nonempty set of even positive integers at least $4$, and let $Y$ be any nonempty set of odd positive integers at least $5$. Set $C=\\{1\\}\\cup X\\cup Y$. Is the single-pile nim-sequence $G_C$ of normal-play cut arithmetic-periodic for every such $C$?\n\nMore precisely, for each such cut-set, do there exist positive integers $P$ and $s$, a period and its increment, such that\n$$G_C(n+P)=G_C(n)+s\\qquad\\text{for every integer }n\\ge 1?$$\nThe period and increment may depend on the cut-set.",
+          "title": "Arithmetic periodicity of Family B cut games",
+          "value": "A positive answer would give each Family B nim-sequence a finite description by an initial block and an increment. Together with periodicity for Family A, the paper identifies this property as sufficient for the conjecture of Dailly, Duchêne, Larsson, and Paris."
+        },
+        "zh": {
+          "statement": "设 $X$ 为任意非空集合，其元素均为至少为 $4$ 的偶数。设 $Y$ 为任意非空集合，其元素均为至少为 $5$ 的奇数。令 $C=\\{1\\}\\cup X\\cup Y$。在正常玩法下，每个这样的切集所对应的 cut 游戏，其单堆尼姆序列 $G_C$ 是否都具有算术周期性？\n\n具体地说，对每个这样的切集，是否存在正整数周期 $P$ 和正整数增量 $s$，使得\n$$G_C(n+P)=G_C(n)+s\\qquad(n\\ge 1)$$\n对所有正整数 $n$ 成立？周期和增量可以随切集而变。",
+          "title": "B 类 cut 游戏的算术周期性",
+          "value": "若答案为是，每个 B 类尼姆序列都可以用一个初始区段和一个增量作有限描述。原文指出，结合 A 类的算术周期性，这一性质足以推出 Dailly、Duchêne、Larsson 和 Paris 的猜想。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Ellis",
+          "Thotsaporn Aek Thanatipanonda"
+        ],
+        "locator": "ArXiv preprint 2203.02457v1, Section 7. The Family B paragraph on page 18 and the note immediately following Conjecture 2 on page 19.",
+        "path": "README.md",
+        "prior_credit": "Ellis and Thanatipanonda identify arithmetic periodicity for Family B in their discussion of the conjecture of Dailly, Duchêne, Larsson, and Paris. Ellis and Thanatipanonda establish the arithmetic-periodic sequence for the two-cut comparison game in Theorem 3.",
+        "revision": "47ca1c59ee0879412ff41af0b056fa3b76ce8d3c",
+        "sha256": "ea417818126b48cbf38455e36e2d1e8cbe5f2a044107e721f83aaea0676a04aa"
+      },
+      "state": "preparing",
+      "target_digest": "9bb5a4d8a370fee33f788e64a8a9f909f86c94ab1e2305563e4cd96d111f2841"
+    }
+  }
 }
