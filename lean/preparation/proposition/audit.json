@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least permitted even and odd cuts are four and five. Both endpoints satisfy the corresponding inclusive inequalities.",
+      "clause": "family-hypotheses",
+      "conclusion": "The periodicity claim is tested for every pair that satisfies these hypotheses, with witnesses that may vary with the pair.",
+      "definitions": "Even and Odd express parity, and the natural lower bounds make every member a positive legal cut.",
+      "dependencies": "These bounds use only the source classification and the usual parity and order on natural numbers.",
+      "hypotheses": "Both Nonempty premises are explicit before the recurrence or periodicity witnesses are chosen.",
+      "nonvacuity": "The singleton consisting of four and the singleton consisting of five satisfy the four premises.",
+      "quantifiers": "The outer universal quantifiers range over arbitrary sets of naturals, and each element condition ranges over its own set.",
+      "scope_and_credit": "Ellis and Thanatipanonda specify both sets in the opening of Section 7 of their 2022 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest possible Family B example has cuts one, four and five. Infinite sets of additional cuts remain allowed.",
+      "clause": "family-b-cut-set",
+      "conclusion": "The resulting sequence is the single-pile sequence for the Family B cut-set in the frozen question.",
+      "definitions": "The Lean union of the singleton containing one and the two input sets agrees with the source Family B union.",
+      "dependencies": "The family uses ordinary set union. A move depends only on whether its cut count lies in that union.",
+      "hypotheses": "The parity and lower bounds allow no extra cut equal to two or three, and the singleton contributes the cut one.",
+      "nonvacuity": "The included cut one permits a split of a pile of size two, so the Family B move rule allows a move in that position.",
+      "quantifiers": "For each eligible pair of sets there is one cut-set, and the same cut-set supplies every move in the nim-sequence.",
+      "scope_and_credit": "The Family B paragraph in Section 7 supplies the classification. The Family A theorem uses a cut-set containing three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pile of size one has no legal option because a positive cut requires at least two positive parts.",
+      "clause": "legal-splits",
+      "conclusion": "The existential witnesses describe precisely the normal-play partition options from the selected pile used to form nim-values.",
+      "definitions": "The index type Fin of the cut count plus one lists exactly the prescribed number of parts, and the sum records conservation.",
+      "dependencies": "This uses the legal-move rule and Definition 1. The normal-play convention supplies the Sprague–Grundy recurrence.",
+      "hypotheses": "Each part is at least one, the cut belongs to the fixed Family B union, and the total equals the selected pile size.",
+      "nonvacuity": "A pile of size two admits two parts of size one using the cut one, so the witnesses occur for an eligible size.",
+      "quantifiers": "For a given pile size, an option uses some member of the cut-set and some indexed collection of positive part sizes.",
+      "scope_and_credit": "The move rule is from Sections 1 and 7 of Ellis and Thanatipanonda. The target asks about normal play.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the split of a pile of size two into two ones, both part values are zero and their xor is zero.",
+      "clause": "option-nim-sum",
+      "conclusion": "The resulting set contains the source option values. Repeated values or multiple orderings yield the same set member.",
+      "definitions": "List.ofFn gathers those values and the fold applies natural bitwise xor with zero as its identity.",
+      "dependencies": "Definition 2 and the normal-play Sprague–Grundy sum rule give the option value using associativity of xor.",
+      "hypotheses": "The part sizes obey the same positivity and sum conditions as in Definition 1 and each part is strictly smaller than the pile.",
+      "nonvacuity": "Cut one supplies a legal option for every size at least two, so the xor construction has an input at each such size.",
+      "quantifiers": "Each legal split contributes the nim-sum of every indexed part, drawn from one and the same single-pile sequence.",
+      "scope_and_credit": "This clause formalizes the option value in Definition 2 of the cited work by Ellis and Thanatipanonda.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size one has an empty option-value set and hence value zero. The free value at zero is never used in a legal split.",
+      "clause": "single-pile-mex",
+      "conclusion": "The positive-size recurrence determines the unique single-pile nim-sequence, so the periodicity witnesses apply to that sequence.",
+      "definitions": "The complement of the set of option values is taken in the naturals, and its infimum is its least member.",
+      "dependencies": "Well-founded induction on the pile size justifies the recursive specification, and the natural order supplies the least excluded value.",
+      "hypotheses": "For a fixed size there are finitely many legal splits, and each split refers only to strictly smaller positive sizes.",
+      "nonvacuity": "Finitely many legal splits leave at least one absent natural value. Strong induction determines each successive nim-value.",
+      "quantifiers": "The same natural-valued function satisfies the minimum-excluded recurrence at every positive pile size.",
+      "scope_and_credit": "The recurrence follows the normal-play Sprague–Grundy formula immediately after Definition 2 of the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes size one. The comparison with the two-cut game in Conjecture 2 requires triple the least even cut to be smaller than the least odd cut.",
+      "clause": "arithmetic-periodicity",
+      "conclusion": "The target states arithmetic periodicity for the entire Family B. A proof would affirm the question and a disproof would refute it.",
+      "definitions": "Section 2 defines arithmetic periodicity by shifting the index by a period and adding the saltus to the value.",
+      "dependencies": "The claim uses the Section 2 definition and the normal-play recurrence. Theorem 19 supplies a comparison for cut-sets with no extra odd cut.",
+      "hypotheses": "The period and saltus are positive naturals. The equality is imposed from pile size one onwards on the recursively determined sequence.",
+      "nonvacuity": "The premises include the set of cuts one, four and five, which lies outside the strict-inequality case of Conjecture 2.",
+      "quantifiers": "A period and an increment are chosen for each admissible cut-set before the universal quantifier over pile sizes.",
+      "scope_and_credit": "Ellis and Thanatipanonda identify the Family B property on page 19. They state the implication to the external conjecture jointly with Family A periodicity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b9526376de9576a3816167a60225079f481babb4e2bfffbd0390e0f9f86ef40f",
+  "repository": "lean4human/L4H-20261211-030957-4C1A-ArithmeticPeriodicityOfFamilyBCutGames",
+  "reviewer_operation": "site-review-4_IfujIKRyuR2pi4r_OFdg-iMvNANpmcPyFr80jJHdw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page 18 Family B passage and the page 19 note together identify the full family and the arithmetic-periodicity question. The frozen manuscript spells out that question using the definition on page 3 and the normal-play cut rules on pages 1 and 2. The Lean proposition preserves both set quantifiers, all parity and lower-bound hypotheses, the exact legal-option values and the unique positive-size recurrence. Its positive witnesses are chosen per cut-set and control the equality from the first pile size. The narrower comparison conjecture and the separate Family A resolution are accounted for by their own premises and conclusions.",
+  "source_digest": "ea417818126b48cbf38455e36e2d1e8cbe5f2a044107e721f83aaea0676a04aa",
+  "target_id": "proposition"
+}

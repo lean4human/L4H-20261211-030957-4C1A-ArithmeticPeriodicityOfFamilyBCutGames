@@ -24,6 +24,30 @@
           "value": "若答案为是，每个 B 类尼姆序列都可以用一个初始区段和一个增量作有限描述。原文指出，结合 A 类的算术周期性，这一性质足以推出 Dailly、Duchêne、Larsson 和 Paris 的猜想。"
         }
       },
+      "review": {
+        "boundary_cases": "A pile of size one has no move and value zero. A cut first becomes legal when the pile contains at least as many tokens as there are parts. Periodicity starts at size one.",
+        "correspondence": {
+          "conclusion": "For every such cut-set, a positive period and a positive saltus give the same arithmetic shift at all positive pile sizes.",
+          "correspondence": "The finite index type lists all parts of each split. Bitwise xor gives the option value and the natural infimum of the complement gives the least excluded value.",
+          "definitions": "Section 1 gives normal play, legal positive partitions, option nim-sums, and minimum exclusion. Section 2 defines arithmetic periodicity with a positive saltus from size one.",
+          "hypotheses": "The even and odd cut sets are both nonempty. The even cuts are at least four and the odd cuts are at least five. The cut-set includes one.",
+          "reviewer": "site-review-4_IfujIKRyuR2pi4r_OFdg-iMvNANpmcPyFr80jJHdw",
+          "scope": "The target covers arbitrary Family B cut-sets, including infinite ones. Conjecture 2 concerns equality with the two-cut sequence in a restricted range. Family A and the external Partition Games conjecture have their own scopes.",
+          "source_statement": "Section 7 of arXiv preprint 2203.02457 version one defines Family B on page 18 and identifies its arithmetic periodicity on page 19 after Conjecture 2."
+        },
+        "dependencies": "Definitions 1 and 2, the normal-play least-excluded recurrence, and Section 2 fix the meaning. Theorems 3 and 19 concern comparison games. The target imports Mathlib.",
+        "domains": "All cuts, sizes, and nim-values lie in the natural numbers. Every legal part, the period, and the saltus are positive. The two cut sets may be infinite.",
+        "evidence": {
+          "audit_sha256": "350753663428e27f3007a7f7b6320f7c8df21d1bc06a4725a82989e1f41137d3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b9526376de9576a3816167a60225079f481babb4e2bfffbd0390e0f9f86ef40f"
+        },
+        "nonvacuity": "The cut-set with entries one, four, and five satisfies the family hypotheses. For each admissible cut-set the recurrence defines genuine values at every positive size by induction.",
+        "preparer": "site-publication-47ca1c59ee0879412ff41af0b056fa3b76ce8d3c",
+        "reviewer": "site-review-4_IfujIKRyuR2pi4r_OFdg-iMvNANpmcPyFr80jJHdw",
+        "source_sha256": "ea417818126b48cbf38455e36e2d1e8cbe5f2a044107e721f83aaea0676a04aa",
+        "target_digest": "9bb5a4d8a370fee33f788e64a8a9f909f86c94ab1e2305563e4cd96d111f2841"
+      },
       "source": {
         "authors": [
           "Paul Ellis",
@@ -35,7 +59,7 @@
         "revision": "47ca1c59ee0879412ff41af0b056fa3b76ce8d3c",
         "sha256": "ea417818126b48cbf38455e36e2d1e8cbe5f2a044107e721f83aaea0676a04aa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9bb5a4d8a370fee33f788e64a8a9f909f86c94ab1e2305563e4cd96d111f2841"
     }
   }

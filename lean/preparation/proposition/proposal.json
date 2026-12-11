@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X$ be any nonempty set of even positive integers at least $4$, and let $Y$ be any nonempty set of odd positive integers at least $5$.",
+      "id": "family-hypotheses",
+      "lean_fragment": "  ∀ X Y : Set ℕ,\n    X.Nonempty →\n    (∀ x ∈ X, Even x ∧ 4 ≤ x) →\n    Y.Nonempty →\n    (∀ y ∈ Y, Odd y ∧ 5 ≤ y) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $C=\\{1\\}\\cup X\\cup Y$. Is the single-pile nim-sequence $G_C$ of normal-play cut arithmetic-periodic for every such $C$?",
+      "id": "family-b-cut-set",
+      "lean_fragment": "    let cutSet : Set ℕ := ({1} : Set ℕ) ∪ X ∪ Y\n    let optionValues (nimValue : ℕ → ℕ) (n : ℕ) : Set ℕ :=\n      {value | ∃ d ∈ cutSet, ∃ parts : Fin (d + 1) → ℕ,\n        (∀ i, 1 ≤ parts i) ∧ (∑ i, parts i) = n ∧\n          value = (List.ofFn fun i => nimValue (parts i)).foldr (· ^^^ ·) 0}\n    ∃ nimValue : ℕ → ℕ,\n      (∀ n : ℕ, 1 ≤ n → nimValue n = sInf ((optionValues nimValue n)ᶜ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A player chooses one pile of size $n$ and a cut number $d\\in C$, then splits the pile into $d+1$ nonempty piles. The sizes $h_0,\\ldots,h_d$ are positive integers with $h_0+\\cdots+h_d=n$. The last player to make a legal move wins.",
+      "id": "legal-splits",
+      "lean_fragment": "    let optionValues (nimValue : ℕ → ℕ) (n : ℕ) : Set ℕ :=\n      {value | ∃ d ∈ cutSet, ∃ parts : Fin (d + 1) → ℕ,\n        (∀ i, 1 ≤ parts i) ∧ (∑ i, parts i) = n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The nim-value of a legal option is $G_C(h_0)\\oplus\\cdots\\oplus G_C(h_d)$, where $\\oplus$ is bitwise xor.",
+      "id": "option-nim-sum",
+      "lean_fragment": "          value = (List.ofFn fun i => nimValue (parts i)).foldr (· ^^^ ·) 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The single-pile nim-value $G_C(n)$ is the least nonnegative integer absent from the set of legal option values.",
+      "id": "single-pile-mex",
+      "lean_fragment": "    ∃ nimValue : ℕ → ℕ,\n      (∀ n : ℕ, 1 ≤ n → nimValue n = sInf ((optionValues nimValue n)ᶜ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "More precisely, for each such cut-set, do there exist positive integers $P$ and $s$, a period and its increment, such that\n$$G_C(n+P)=G_C(n)+s\\qquad\\text{for every integer }n\\ge 1?$$\nThe period and increment may depend on the cut-set.",
+      "id": "arithmetic-periodicity",
+      "lean_fragment": "    ∃ nimValue : ℕ → ℕ,\n      (∀ n : ℕ, 1 ≤ n → nimValue n = sInf ((optionValues nimValue n)ᶜ)) ∧\n      ∃ period saltus : ℕ, 0 < period ∧ 0 < saltus ∧\n        ∀ n : ℕ, 1 ≤ n → nimValue (n + period) = nimValue n + saltus",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-47ca1c59ee0879412ff41af0b056fa3b76ce8d3c",
+  "reading": {
+    "en": {
+      "contribution": "The target covers every Family B cut-set and gives its normal-play nim-values through legal splits, bitwise exclusive or, and the least excluded value. It asks for a positive period and increment valid from the first pile size.",
+      "credit": "Paul Ellis and Thotsaporn Aek Thanatipanonda identify the Family B question in Section 7 of their 2022 preprint. Their Theorem 3 proves periodicity for the two-cut comparison game, and their Conjecture 2 asks for equality with that game under a further hypothesis.",
+      "motivation": "Arithmetic periodicity would describe each Family B nim-sequence by its first period and a fixed positive increment. Ellis and Thanatipanonda explain that periodicity of both Family A and Family B would imply the conjecture of Dailly, Duchêne, Larsson, and Paris.",
+      "statement": "Let $X$ be any nonempty set of even positive integers at least $4$, and let $Y$ be any nonempty set of odd positive integers at least $5$. Set $C=\\{1\\}\\cup X\\cup Y$. Is the single-pile nim-sequence $G_C$ of normal-play cut arithmetic-periodic for every such $C$?\n\nMore precisely, for each such cut-set, do there exist positive integers $P$ and $s$, a period and its increment, such that\n$$G_C(n+P)=G_C(n)+s\\qquad\\text{for every integer }n\\ge 1?$$\nThe period and increment may depend on the cut-set.",
+      "title": "Arithmetic periodicity of Family B cut games"
+    },
+    "zh": {
+      "contribution": "目标覆盖每个 B 类切集，用合法分堆、按位异或及最小未出现值刻画正常玩法下的单堆尼姆值，询问是否存在从第一个堆大小起一直适用的正整数周期和正整数增量。",
+      "credit": "Paul Ellis 和 Thotsaporn Aek Thanatipanonda 在其二〇二二年预印本第七节指出 B 类的这一问题。他们的定理三证明了双切割数对照游戏的周期性，猜想二则在额外前提下询问两个序列是否逐项相等。",
+      "motivation": "算术周期性允许用第一个周期内的数值和一个固定的正增量描述每个 B 类尼姆序列。Ellis 和 Thanatipanonda 指出，若 A 类和 B 类均具有这项性质，就可推出 Dailly、Duchêne、Larsson 和 Paris 的猜想。",
+      "statement": "设 $X$ 为任意非空集合，其元素均为至少为 $4$ 的偶数。设 $Y$ 为任意非空集合，其元素均为至少为 $5$ 的奇数。令 $C=\\{1\\}\\cup X\\cup Y$。在正常玩法下，每个这样的切集所对应的 cut 游戏，其单堆尼姆序列 $G_C$ 是否都具有算术周期性？\n\n具体地说，对每个这样的切集，是否存在正整数周期 $P$ 和正整数增量 $s$，使得\n$$G_C(n+P)=G_C(n)+s\\qquad(n\\ge 1)$$\n对所有正整数 $n$ 成立？周期和增量可以随切集而变。",
+      "title": "B 类 cut 游戏的算术周期性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-030957-4C1A-ArithmeticPeriodicityOfFamilyBCutGames",
+  "review_scope": {
+    "boundary_cases": "A pile of size one has no move and value zero. A cut first becomes legal when the pile contains at least as many tokens as there are parts. Periodicity starts at size one.",
+    "correspondence": {
+      "conclusion": "For every such cut-set, a positive period and a positive saltus give the same arithmetic shift at all positive pile sizes.",
+      "correspondence": "The finite index type lists all parts of each split. Bitwise xor gives the option value and the natural infimum of the complement gives the least excluded value.",
+      "definitions": "Section 1 gives normal play, legal positive partitions, option nim-sums, and minimum exclusion. Section 2 defines arithmetic periodicity with a positive saltus from size one.",
+      "hypotheses": "The even and odd cut sets are both nonempty. The even cuts are at least four and the odd cuts are at least five. The cut-set includes one.",
+      "reviewer": "site-review-4_IfujIKRyuR2pi4r_OFdg-iMvNANpmcPyFr80jJHdw",
+      "scope": "The target covers arbitrary Family B cut-sets, including infinite ones. Conjecture 2 concerns equality with the two-cut sequence in a restricted range. Family A and the external Partition Games conjecture have their own scopes.",
+      "source_statement": "Section 7 of arXiv preprint 2203.02457 version one defines Family B on page 18 and identifies its arithmetic periodicity on page 19 after Conjecture 2."
+    },
+    "dependencies": "Definitions 1 and 2, the normal-play least-excluded recurrence, and Section 2 fix the meaning. Theorems 3 and 19 concern comparison games. The target imports Mathlib.",
+    "domains": "All cuts, sizes, and nim-values lie in the natural numbers. Every legal part, the period, and the saltus are positive. The two cut sets may be infinite.",
+    "nonvacuity": "The cut-set with entries one, four, and five satisfies the family hypotheses. For each admissible cut-set the recurrence defines genuine values at every positive size by induction.",
+    "preparer": "site-publication-47ca1c59ee0879412ff41af0b056fa3b76ce8d3c",
+    "reviewer": "site-review-4_IfujIKRyuR2pi4r_OFdg-iMvNANpmcPyFr80jJHdw",
+    "source_sha256": "ea417818126b48cbf38455e36e2d1e8cbe5f2a044107e721f83aaea0676a04aa",
+    "target_digest": "9bb5a4d8a370fee33f788e64a8a9f909f86c94ab1e2305563e4cd96d111f2841"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Ellis",
+      "Thotsaporn Aek Thanatipanonda"
+    ],
+    "locator": "ArXiv preprint 2203.02457v1, Section 7. The Family B paragraph on page 18 and the note immediately following Conjecture 2 on page 19.",
+    "path": "README.md",
+    "prior_credit": "Ellis and Thanatipanonda identify arithmetic periodicity for Family B in their discussion of the conjecture of Dailly, Duchêne, Larsson, and Paris. Ellis and Thanatipanonda establish the arithmetic-periodic sequence for the two-cut comparison game in Theorem 3.",
+    "revision": "47ca1c59ee0879412ff41af0b056fa3b76ce8d3c",
+    "sha256": "ea417818126b48cbf38455e36e2d1e8cbe5f2a044107e721f83aaea0676a04aa"
+  },
+  "source_digest": "ea417818126b48cbf38455e36e2d1e8cbe5f2a044107e721f83aaea0676a04aa",
+  "sources": {
+    "README.md": {
+      "sha256": "ea417818126b48cbf38455e36e2d1e8cbe5f2a044107e721f83aaea0676a04aa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ X Y : Set ℕ,\n    X.Nonempty →\n    (∀ x ∈ X, Even x ∧ 4 ≤ x) →\n    Y.Nonempty →\n    (∀ y ∈ Y, Odd y ∧ 5 ≤ y) →\n    let cutSet : Set ℕ := ({1} : Set ℕ) ∪ X ∪ Y\n    let optionValues (nimValue : ℕ → ℕ) (n : ℕ) : Set ℕ :=\n      {value | ∃ d ∈ cutSet, ∃ parts : Fin (d + 1) → ℕ,\n        (∀ i, 1 ≤ parts i) ∧ (∑ i, parts i) = n ∧\n          value = (List.ofFn fun i => nimValue (parts i)).foldr (· ^^^ ·) 0}\n    ∃ nimValue : ℕ → ℕ,\n      (∀ n : ℕ, 1 ≤ n → nimValue n = sInf ((optionValues nimValue n)ᶜ)) ∧\n      ∃ period saltus : ℕ, 0 < period ∧ 0 < saltus ∧\n        ∀ n : ℕ, 1 ≤ n → nimValue (n + period) = nimValue n + saltus\n",
+    "state": "preparing",
+    "target_digest": "9bb5a4d8a370fee33f788e64a8a9f909f86c94ab1e2305563e4cd96d111f2841"
+  },
+  "target_id": "proposition"
+}
